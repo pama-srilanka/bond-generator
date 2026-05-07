@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAMA - Student Success Bond Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playball&family=Cinzel:wght@400;700&family=Inter:wght@400;600;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Control Panel -->
+        <aside class="control-panel">
+            <header class="panel-header">
+                <h1>Bond Generator</h1>
+                <p>Enter details to generate your certificate</p>
+            </header>
+
+            <form id="bond-form" class="bond-form">
+                <div class="form-group">
+                    <label for="partner-photo">Partner Photo</label>
+                    <div class="file-upload" id="photo-dropzone">
+                        <input type="file" id="partner-photo" accept="image/*" hidden>
+                        <div class="upload-placeholder">
+                            <span class="upload-icon">↑</span>
+                            <span>Click to upload photo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="partner-name">Partner Name</label>
+                        <input type="text" id="partner-name-input" placeholder="Enter name">
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country of Origin</label>
+                        <input type="text" id="country-input" placeholder="e.g. Sri Lanka">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="level">Level</label>
+                        <input type="text" id="level-input" placeholder="e.g. 01">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contributor">Contributor Name</label>
+                    <input type="text" id="contributor-input" placeholder="Enter contributor name">
+                </div>
+
+                <div class="form-group">
+                    <label for="passport">Passport / NIC</label>
+                    <input type="text" id="passport-input" placeholder="Enter ID number">
+                </div>
+
+                <button type="button" id="print-btn" class="primary-btn">
+                    <span>Generate & Print PDF</span>
+                </button>
+            </form>
+        </aside>
+
+        <!-- Preview Section -->
+        <main class="preview-section">
+            <div id="bond-canvas-wrapper">
+                <div id="bond-preview" class="bond-certificate">
+                    <!-- Certificate Content -->
+                    <div class="certificate-border-outer">
+                        <div class="certificate-border-inner">
+
+                            <header class="cert-header">
+                                <div class="cert-logo-left">
+                                    <img src="logo.png" alt="PAMA Logo" id="left-logo">
+                                </div>
+                                <div class="cert-title-container">
+                                    <h1 class="cert-main-title">Catalyst Investment</h1>
+                                    <h2 class="cert-subtitle">PROSPER PARTNER PROGRAM - SRI LANKA</h2>
+                                </div>
+                                <div class="cert-logo-right">
+                                    <img src="logo2.png" alt="Sri Lanka Flag" id="right-logo">
+                                </div>
+                            </header>
+
+                            <div class="cert-body">
+                                <div class="cert-body-main">
+                                    <h3 class="bond-title">Student Success Bond</h3>
+
+                                    <div class="cert-row level-row">
+                                        <span class="label">LEVEL =</span>
+                                        <div class="value-box" id="level-preview"></div>
+                                    </div>
+
+                                    <div class="cert-row">
+                                        <span class="label">CONTRIBUTOR</span>
+                                        <span class="underline-field" id="contributor-preview"></span>
+                                    </div>
+
+                                    <div class="cert-row">
+                                        <span class="label">PASSPORT/NIC</span>
+                                        <span class="underline-field" id="passport-preview"></span>
+                                    </div>
+                                </div>
+
+                                <aside class="cert-side-box">
+                                    <div class="photo-area" id="photo-preview-container">
+                                        <div class="photo-placeholder">
+                                            <svg class="profile-icon" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="1.5">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                                            </svg>
+
+                                        </div>
+                                        <img id="photo-preview" src="" alt="" style="display: none;">
+                                    </div>
+                                    <div class="side-info">
+                                        <div class="side-row">
+                                            <span class="label">COUNTRY OF ORIGIN</span>
+                                            <div class="underline-field" id="country-preview"></div>
+                                        </div>
+                                        <div class="side-row">
+                                            <span class="label">PARTNER NAME</span>
+                                            <div class="underline-field" id="partner-name-preview"></div>
+                                        </div>
+                                    </div>
+                                </aside>
+                            </div>
+
+                            <footer class="cert-footer">
+                                <p class="gratitude">"With Sincere Gratitude for your Commitment"</p>
+                                <p class="slogan">INVESTING IN MINDS, SHAPING FUTURES</p>
+                            </footer>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
